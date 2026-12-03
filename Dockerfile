@@ -1,54 +1,29 @@
 # Install a base R version - update here when we update the version used by renv
 FROM rocker/r-ver:4.6.2
 
-# Install debian packages
+# Install ubuntu packages
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
-    cmake \
-    gdal-bin \
-    git \
-    libcurl4-openssl-dev \
-    libfontconfig1-dev \
-    libfreetype6-dev \
-    libfribidi-dev \
-    libgdal-dev \
-    libgeos-dev \
-    libharfbuzz-dev \
-    libicu-dev \
-    libjpeg-dev \
-    libpng-dev \
-    libproj-dev \
-    libsqlite3-dev \
-    libssl-dev \
-    libtiff-dev \
-    libudunits2-dev \
-    libuv1-dev \
-    libwebp-dev \
-    libx11-dev \
-    libxml2-dev \
-    make \
-    pandoc \
-    zlib1g-dev \
+    cmake=4.2.3-2ubuntu2 \
+    libuv1-dev=1.51.0-2ubuntu1 \
+    pandoc=3.7.0.2+ds-1 \
+    libpng-dev=1.6.57-1ubuntu0.1 \
+    libssl-dev=3.5.5-1ubuntu3.8 \
+    libgdal-dev=3.12.2+dfsg-1build2 \
+    libgeos-dev=3.14.1-2 \
+    libproj-dev=9.7.1-1 \
+    libsqlite3-dev=3.46.1-9ubuntu0.5 \
+    libudunits2-dev=2.2.28-8 \
+    libicu-dev=78.2-2ubuntu1 \
     && rm -rf /var/lib/apt/lists/*
-
-# update system libraries
-# Currently updates to the latest version of every package
-# I need to work out if this is the best protocol
-# The other option is so pin specific versions above
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    apt-get clean
 
 WORKDIR /app
 
-RUN R -e "install.packages('renv', repos = c(CRAN = 'https://r-project.org'))"
+RUN Rscript -e 'install.packages(c("shiny", "golem", "leaflet", "dplyr", "grid","ggplot2", "leafgl", "forcats", "cachem", "leaflegend", "ggh4x", "scales", "shinycssloaders", "shinyWidgets", "shinydashboard", "shinydashboardPlus", "stringr", "pkgload", "data.table", "plotrix", "purrr"))'
 
-COPY renv.lock renv.lock
-
-RUN R -e "renv::restore(library = .libPaths()[1], prompt = FALSE)"
-
-# Working directory has already been set, so changed the copy command
 COPY . .
+
+RUN R CMD INSTALL .
 
 EXPOSE 3838
 
-CMD ["R", "-e", "shiny::runApp('/app.R', host = '0.0.0.0', port = 3838)"]
+CMD ["R", "-e", "options(shiny.host='0.0.0.0', shiny.port=3838); mpaviewer::run_app()"]
