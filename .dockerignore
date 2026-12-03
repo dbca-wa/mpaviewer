@@ -1,7 +1,7 @@
 .RData
 .Rhistory
-.git
+.git/
 .gitignore
-manifest.json
+.Rproj.user/
 rsconnect/
-Rproj.user
+manifest.json
