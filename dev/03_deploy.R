@@ -11,6 +11,11 @@
 #### CURRENT FILE: DEPLOY SCRIPT #####
 ######################################
 
+# docker build --progress=plain -t mpaviewer:test .
+# docker run --rm -p 3838:3838 mpaviewer:test
+# http://localhost:3838/
+# Ctrl + c halts the execution
+
 # Step 1. Load all functions from package ----
 pkgload::load_all(export_all = FALSE, helpers = FALSE, attach_testthat = FALSE)
 

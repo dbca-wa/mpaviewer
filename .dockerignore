@@ -5,3 +5,6 @@
 .Rproj.user/
 rsconnect/
 manifest.json
+renv/
+renv.lock
+.Rprofile
