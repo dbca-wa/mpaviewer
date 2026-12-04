@@ -14,11 +14,9 @@ create_dropdown <- function (input, ns, input_name, choices, label, multiple) {
     choices[1]
   }
 
-  shiny::selectInput(
-    inputId = ns(input_name),
+  shiny::selectInput(inputId = ns(input_name),
     label = label,
     choices = choices,
     selected = selected,
-    multiple = multiple, width = "100%"
-  )
+    multiple = multiple, width = "100%")
 }

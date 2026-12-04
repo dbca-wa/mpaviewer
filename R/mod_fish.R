@@ -7,7 +7,7 @@
 #' @noRd
 #' @importFrom shiny NS tagList
 
-#UI for the coral tab. GOTCHA: every id must be wrapped in ns("...")
+#UI for the fish tab. GOTCHA: every id must be wrapped in ns("...")
 #similarly for conditionalPanel() conditions are JS strings, so they use paste0("input['", ns("id"), "']== ...") not input.id
 mod_fish_ui <- function(id) {
   ns <- NS(id)  #makes every id unique in this module (fish-<id>)
@@ -234,17 +234,17 @@ mod_fish_server <- function(id, mpa_data){
     ns <- session$ns #needed for inputs built inside renderUI
 
     #short reactive aliases for the three main selections (NULL until the dropdowns render)
-    park<-reactive(input$fish.park.dropdown)
-    method<-reactive(input$fish.park.method.dropdown)
+    park <- reactive(input$fish.park.dropdown)
+    method <- reactive(input$fish.park.method.dropdown)
 
     #pre-rendered png plots: one call creates every plot listed in fish_png_spec (see table above)
     register_png_plots(output, fish_png_spec, "Fish", park, method)
 
     #State-wide summary ----
     #Helper for the yellow summary boxes (CSS in style.css turns bg-yellow teal)
-    value_box<- function(value, subtitle, width=NULL){
+    value_box <- function(value, subtitle, width = NULL){
       valueBox(HTML(paste0('<p style = "color:#ffffff";><font size="+3">', prettyNum(value, big.mark = ","), '</font></p>')),
-               subtitle, icon = icon("fish"), color="yellow", width = width)}
+               subtitle, icon = icon("fish"), color = "yellow", width = width)}
 
     #Total fish counted box
     output$box.total.number.fish <- renderValueBox(value_box(mpa_data$total_number_fish,"Fish counted"))
@@ -359,12 +359,12 @@ mod_fish_server <- function(id, mpa_data){
 
     #All species dropdown: all species that have a plot file for this park and method
     #generate_plots() only draws a species plot when its total is > 10 so most of the species in the data have no plot
-    species_with_plot<- reactive({
+    species_with_plot <- reactive({
       req(park(), method())
-      files<-list.files(file.path(plots_dir(), "species"), pattern = "\\.png$")
-      prefix<-paste0("Fish_", park_slug(park()), "_", method(), "_")
-      f<-files[startsWith(files, prefix)]
-      f<-f[!grepl("_(sanctuary|targeted|retained|KDE)\\.png$",f)] #base plot only not the variants
+      files <- list.files(file.path(plots_dir(), "species"), pattern = "\\.png$")
+      prefix <- paste0("Fish_", park_slug(park()), "_", method(), "_")
+      f <- files[startsWith(files, prefix)]
+      f <- f[!grepl("_(sanctuary|targeted|retained|KDE)\\.png$",f)] #base plot only not the variants
       sub("\\.png$", "", substring(f, nchar(prefix)+1))})
 
     output$UIfish.park.all.species.dropdown <- renderUI({
@@ -376,7 +376,7 @@ mod_fish_server <- function(id, mpa_data){
         dplyr::distinct(scientific_name) %>%
         dplyr::pull("scientific_name")
 
-      choices<-choices[choices %in% species_with_plot()] #drop species with no plot
+      choices <- choices[choices %in% species_with_plot()] #drop species with no plot
 
       shinyWidgets::pickerInput(
         inputId = ns("fish.park.all.species.dropdown"),
