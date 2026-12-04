@@ -11,6 +11,11 @@
 #### CURRENT FILE: DEPLOY SCRIPT #####
 ######################################
 
+# docker build --progress=plain -t mpaviewer:test .
+# docker run --rm -p 3838:3838 mpaviewer:test
+# http://localhost:3838/
+# Ctrl + c halts the execution
+
 # Step 1. Load all functions from package ----
 pkgload::load_all(export_all = FALSE, helpers = FALSE, attach_testthat = FALSE)
 
@@ -48,16 +53,26 @@ pkgload::load_all(export_all = FALSE, helpers = FALSE, attach_testthat = FALSE)
 # Test local version
 mpaviewer::run_app()
 
-source("secrets/creds.R") # Hidden file for marine-ecology.io credentials
+# New version with updates to connect to new UWA server
+rsconnect::connectCloudUser()
+
+rsconnect::migrateToConnectCloud(contentId = "01a1f7d3-7c9c-d471-1c95-ab49ba162dd4")
+
 rsconnect::deployApp()
+
+# source("secrets/creds.R") # Hidden file for marine-ecology.io credentials
+# rsconnect::deployApp()
 
 # If you break the app, check logs here
 rsconnect::showLogs(streaming = FALSE)
 
 # Build dockerfile ----
-# Builds a ta.gz (this is also in the old code above)
-# # Runs the docker image from the docker file that exists in the root directory of the package (Dockerfile)
-# mpaviewer::make_docker() # Old comment saying 'superseded by GH package' - maybe something to do with the github action that builds this when you push a new tag?
+# For local testing, run this in the terminal
+# docker build -t mpaviewer:dev .
+
+
+
+
 
 # Git commit
 # Trigger a new Image build through pushing a new tag
