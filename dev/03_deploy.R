@@ -11,11 +11,6 @@
 #### CURRENT FILE: DEPLOY SCRIPT #####
 ######################################
 
-# docker build --progress=plain -t mpaviewer:test .
-# docker run --rm -p 3838:3838 mpaviewer:test
-# http://localhost:3838/
-# Ctrl + c halts the execution
-
 # Step 1. Load all functions from package ----
 pkgload::load_all(export_all = FALSE, helpers = FALSE, attach_testthat = FALSE)
 
@@ -56,8 +51,6 @@ mpaviewer::run_app()
 # New version with updates to connect to new UWA server
 rsconnect::connectCloudUser()
 
-rsconnect::migrateToConnectCloud(contentId = "01a1f7d3-7c9c-d471-1c95-ab49ba162dd4")
-
 rsconnect::deployApp()
 
 # source("secrets/creds.R") # Hidden file for marine-ecology.io credentials
@@ -68,7 +61,22 @@ rsconnect::showLogs(streaming = FALSE)
 
 # Build dockerfile ----
 # For local testing, run this in the terminal
-# docker build -t mpaviewer:dev .
+# docker build --progress=plain -t mpaviewer:dev .
+# docker run --rm -p 3838:3838 mpaviewer:dev
+# http://localhost:3838/
+# Ctrl + c halts the execution
+
+# Build Docker image
+system2("docker", c("build", "--progress=plain", "-t", "mpaviewer:dev", "."))
+
+# Run Docker container in background
+system2("docker", c("run", "-d", "--rm", "-p", "3838:3838",
+                    "--name", "mpaviewer-test", "mpaviewer:dev"))
+
+# Open Shiny app in browser
+# browseURL("http://localhost:3838/")
+
+system2("docker", c("stop", "mpaviewer-test"))
 
 
 

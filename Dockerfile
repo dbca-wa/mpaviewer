@@ -18,7 +18,7 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-RUN Rscript -e 'install.packages(c("shiny", "golem", "leaflet", "dplyr", "grid","ggplot2", "leafgl", "forcats", "cachem", "leaflegend", "ggh4x", "scales", "shinycssloaders", "shinyWidgets", "shinydashboard", "shinydashboardPlus", "stringr", "pkgload", "data.table", "plotrix", "purrr"))'
+RUN Rscript -e 'install.packages(c("shiny", "golem", "leaflet", "dplyr", "grid","ggplot2", "leafgl", "forcats", "cachem", "leaflegend", "ggh4x", "scales", "shinycssloaders", "shinyWidgets", "shinydashboard", "shinydashboardPlus", "stringr", "pkgload", "data.table", "plotrix", "purrr", "tidyr", "sf"))'
 
 COPY . .
 
