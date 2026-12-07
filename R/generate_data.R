@@ -10,7 +10,6 @@
 #'   used by server.R
 #' @export
 #' @importFrom purrr map_df
-#' @importFrom plotrix std.error
 #'
 #' @examples
 #' \dontrun{

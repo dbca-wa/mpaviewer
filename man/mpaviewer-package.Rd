@@ -18,16 +18,14 @@ Useful links:
   \item Report bugs at \url{https://github.com/dbca-wa/mpaviewer/issues}
 }
 
-
-Useful links:
-\itemize{
-  \item \url{https://github.com/dbca-wa/mpaviewer}
-  \item Report bugs at \url{https://github.com/dbca-wa/mpaviewer/issues}
-}
-
 }
 \author{
 \strong{Maintainer}: Brooke Gibbons \email{brooke.gibbons@uwa.edu.au}
+
+Authors:
+\itemize{
+  \item Brooke Gibbons \email{brooke.gibbons@uwa.edu.au}
+}
 
 }
 \keyword{internal}
