@@ -1,0 +1,16 @@
+FROM rocker/r-ver:4.6.2
+
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    cmake \
+    libuv1-dev \
+    pandoc \
+    libpng-dev \
+    libssl-dev \
+    libgdal-dev \
+    gdal-bin \
+    libgeos-dev \
+    libproj-dev \
+    libsqlite3-dev \
+    libudunits2-dev \
+    libicu-dev \
+    && rm -rf /var/lib/apt/lists/*

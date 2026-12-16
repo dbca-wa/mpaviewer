@@ -5,6 +5,7 @@
 #' fish UI function
 #' @param id Module id (namespace).
 #' @noRd
+#' @import data.table
 #' @importFrom shiny NS tagList
 
 #UI for the fish tab. GOTCHA: every id must be wrapped in ns("...")
@@ -175,7 +176,7 @@ mod_fish_ui <- function(id) {
             box(width = 12, title = "Sampling locations",
               conditionalPanel(paste0("input['",ns("tabset1"),"'] !== \"Marine park\""),
                 withSpinner(leafletOutput(width = "100%", ns("fish.state.sampling.leaflet"), height = "78vh")),
-                style="z-index:1002;"),
+                style = "z-index:1002;"),
 
               conditionalPanel(paste0("input['",ns("tabset1"),"'] == \"Marine park\""),
                 withSpinner(leafletOutput(width = "100%", ns("fish.park.sampling.leaflet"), height = "78vh")))),

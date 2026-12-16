@@ -2,7 +2,7 @@
 #'
 #' @param input,output,session Internal parameters for {shiny}.
 #'     DO NOT REMOVE.
-#' @import shiny leaflet dplyr grid ggplot2 leafgl forcats cachem leaflegend ggh4x scales
+#' @import shiny leaflet dplyr ggplot2 leafgl forcats cachem leaflegend ggh4x scales
 #' @noRd
 #'
 
