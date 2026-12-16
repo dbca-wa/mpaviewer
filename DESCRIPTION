@@ -1,6 +1,6 @@
 Package: mpaviewer
 Title: MPA Viewer
-Version: 0.0.0.9000
+Version: 0.1.7
 Authors@R: person('Brooke', 'Gibbons', email = 'brooke.gibbons@uwa.edu.au', role = c('cre', 'aut'))
 Description: An interactive overview of selected biodiversity assets in Marine Protected Areas of Western Australia.
 License: MIT + file LICENSE
@@ -10,29 +10,17 @@ Depends:
     R (>= 4.1)
 Imports: 
     cachem,
-    ckanr (>= 0.7.0),
     config (>= 0.3.1),
     data.table,
-    devtools (>= 2.4.5),
     dplyr (>= 1.1.2),
     forcats (>= 1.0.0),
-    fs (>= 1.6.2),
     ggh4x,
-    ggplot2 (>= 3.4.2),
-    glue (>= 1.6.2),
     golem (>= 0.3.1),
-    googledrive,
-    googlesheets4,
-    grid,
-    here (>= 1.0.1),
-    httr (>= 1.4.5),
     leafgl (>= 0.1.1),
     leaflegend,
     leaflet (>= 2.1.2),
     magrittr (>= 2.0.3),
-    plotrix,
-    purrr (>= 1.0.1),
-    readr (>= 2.1.4),
+    pkgload,
     rlang,
     scales,
     sf,
@@ -42,13 +30,25 @@ Imports:
     shinydashboardPlus (>= 2.0.3),
     shinyWidgets (>= 0.7.6),
     stringr (>= 1.5.0),
-    tidyr (>= 1.3.0),
-    utils
-Suggests: 
-    knitr (>= 1.42),
-    rmarkdown (>= 2.21),
-    spelling (>= 2.2.1),
-    testthat (>= 3.0.0)
+    tibble (>= 3.0.0),
+    tidyr (>= 1.3.0)
+Suggests:
+    ckanr,
+    devtools,
+    fs (>= 1.6.2),
+    ggplot2 (>= 3.4.2),
+    glue (>= 1.6.2),
+    googledrive,
+    googlesheets4,
+    here,
+    httr,
+    knitr,
+    plotrix,
+    purrr,
+    readr,
+    rmarkdown,
+    spelling,
+    testthat
 VignetteBuilder: 
     knitr
 Config/testthat/edition: 3
@@ -56,4 +56,4 @@ Encoding: UTF-8
 Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.1
