@@ -68,6 +68,10 @@ The dashboard can be tested locally by using `mpaviewer::run_app()`.
 modules](https://shiny.rstudio.com/articles/modules.html), developed
 using [`golem`](https://mastering-shiny.org/scaling-modules.html).
 
+See [Local development](development.md) for prerequisites, isolated `renv`
+and Docker setup, application data requirements, and commands to run and test
+the app.
+
 The commands to develop new functionality are in `dev/02_dev.R`.
 
 - Create a GH issue for each task, keep it as small and self-contained
