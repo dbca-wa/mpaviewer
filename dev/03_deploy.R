@@ -35,6 +35,8 @@ rsconnect::deployApp()
 rsconnect::showLogs(streaming = FALSE)
 
 # Build dockerfile ----
+# This builds a local dockerfile that you can test
+# You need to have Docker Desktop or similar installed for this to run
 # Build Docker image
 system2("docker", c("build", "--progress=plain", "-t", "mpaviewer:dev", "."))
 
@@ -45,12 +47,25 @@ system2("docker", c("run", "-d", "--rm", "-p", "3838:3838",
 # Open Shiny app in browser
 browseURL("http://localhost:3838/")
 
+# Stop the container running
 system2("docker", c("stop", "mpaviewer-test"))
 
+# Build test Dockerfile to determine latest deps
+system2("docker", c("build", "-f", "Dockerfile.dependencies", "-t", "mpaviewer:dependencies", "."))
+
+packages <- system2("docker", c("run", "--rm", "mpaviewer:dependencies",
+                                "dpkg-query", "-W", "-f=${Package}=${Version}\\n",
+                                "cmake", "libuv1-dev", "pandoc", "libpng-dev",
+                                "libssl-dev", "libgdal-dev", "gdal-bin",
+                                "libgeos-dev", "libproj-dev", "libsqlite3-dev",
+                                "libudunits2-dev", "libicu-dev"), stdout = TRUE)
+
+# Compare these package versions against the verions pinned in the Dockerfile
+cat(packages, sep = "\n")
 
 
 
-
+# Commit a new tag ----
 # Git commit
 # Trigger a new Image build through pushing a new tag
 # usethis::use_version(which="major")
