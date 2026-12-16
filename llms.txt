@@ -12,12 +12,9 @@ monitoring data for DBCA staff.
 
 The dashboard runs off a single `mpa_data.rds` R save file which is
 produced from a range of source data files (CSV, TXT, SHP). This file is
-created by running the functions
-[`mpaviewer::copy_data()`](https://dbca-wa.github.io/mpaviewer/reference/copy_data.md),
-[`mpaviewer::generate_data()`](https://dbca-wa.github.io/mpaviewer/reference/generate_data.md)
-and
-[`mpaviewer::generate_plots()`](https://dbca-wa.github.io/mpaviewer/reference/generate_plots.md),
-which pull the raw data from the Marine Science SharePoint.
+created by running the functions `mpaviewer::copy_data()`,
+`mpaviewer::generate_data()` and `mpaviewer::generate_plots()`, which
+pull the raw data from the Marine Science SharePoint.
 
 ### Update source data and create dashboard data
 
@@ -68,48 +65,38 @@ hot reload of the image.
 
 The commands to deploy a new version are in `dev/03_deploy.R`.
 
+## Changelog
+
+### v0.1.8
+
+Not yet released
+
+### v0.1.7
+
+12/11/2026 - Updated Dockerfile to include `plotrix` R package, as the
+application was stuck in a restart loop on DBCA’s infrastructure.
+
+### v0.1.6
+
+5/11/2026 - Recreated the Dockerfile with updated package dependencies
+to resolve a critical security vulnerability with the `brotli` Ubuntu
+package. Refreshed outdated code in the Github Actions, and removed cron
+job associated scripts and actions.
+
+### v0.1.5 & previous versions
+
+Versions were implemented before recording of changes and updated
+
 # Package index
 
 ## All functions
 
-- [`add_legend_sr()`](https://dbca-wa.github.io/mpaviewer/reference/add_legend_sr.md)
-  : Add a legend to a Leaflet map
-- [`add_legend_ta()`](https://dbca-wa.github.io/mpaviewer/reference/add_legend_ta.md)
-  : Add a legend to a Leaflet map
-- [`consolidate_data()`](https://dbca-wa.github.io/mpaviewer/reference/consolidate_data.md)
-  : Consolidate all data to a single set of files
-- [`copy_data()`](https://dbca-wa.github.io/mpaviewer/reference/copy_data.md)
-  : Copy data to use within DBCA sharepoint folders
-- [`download_data()`](https://dbca-wa.github.io/mpaviewer/reference/download_data.md)
-  : Download the application data file mpa_data.rds from CKAN
-- [`download_source_data()`](https://dbca-wa.github.io/mpaviewer/reference/download_source_data.md)
-  : Download source data files from CKAN to the local data directory
-- [`generate_data()`](https://dbca-wa.github.io/mpaviewer/reference/generate_data.md)
-  : Generate one data object to use in server
-- [`generate_plots()`](https://dbca-wa.github.io/mpaviewer/reference/generate_plots.md)
-  : Generate plots to display in the dashboard
-- [`ggplot_mpatheme()`](https://dbca-wa.github.io/mpaviewer/reference/ggplot_mpatheme.md)
-  : A custom GGplot2 theme for mpaviewer
-- [`googledrive_download_data()`](https://dbca-wa.github.io/mpaviewer/reference/googledrive_download_data.md)
-  : Download the application data file mpa_data.rds from CKAN
+- [`create_dropdown()`](https://dbca-wa.github.io/mpaviewer/reference/create_dropdown.md)
+  : Dropdown that keeps its current selection when choices change
 - [`leaflet_basemap()`](https://dbca-wa.github.io/mpaviewer/reference/leaflet_basemap.md)
   : Create a Leaflet basemap for Western Australia
-- [`make_docker()`](https://dbca-wa.github.io/mpaviewer/reference/make_docker.md)
-  : Build and push Docker images
-- [`print(`*`<mpa_data>`*`)`](https://dbca-wa.github.io/mpaviewer/reference/print.mpa_data.md)
-  : S3 print method for 'mpa_data'.
-- [`read_dbca_files_csv()`](https://dbca-wa.github.io/mpaviewer/reference/read_dbca_files_csv.md)
-  : Read DBCA CSV files
-- [`read_dbca_files_txt()`](https://dbca-wa.github.io/mpaviewer/reference/read_dbca_files_txt.md)
-  : Read DBCA TXT files
 - [`run_app()`](https://dbca-wa.github.io/mpaviewer/reference/run_app.md)
   : Run the Shiny Application
-- [`se()`](https://dbca-wa.github.io/mpaviewer/reference/se.md) :
-  Calculate standard error
-- [`se.max()`](https://dbca-wa.github.io/mpaviewer/reference/se.max.md)
-  : Calculate standard error maximum
-- [`se.min()`](https://dbca-wa.github.io/mpaviewer/reference/se.min.md)
-  : Calculate standard error minimum
 
 # Articles
 

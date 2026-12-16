@@ -12,12 +12,9 @@ monitoring data for DBCA staff.
 
 The dashboard runs off a single `mpa_data.rds` R save file which is
 produced from a range of source data files (CSV, TXT, SHP). This file is
-created by running the functions
-[`mpaviewer::copy_data()`](https://dbca-wa.github.io/mpaviewer/reference/copy_data.md),
-[`mpaviewer::generate_data()`](https://dbca-wa.github.io/mpaviewer/reference/generate_data.md)
-and
-[`mpaviewer::generate_plots()`](https://dbca-wa.github.io/mpaviewer/reference/generate_plots.md),
-which pull the raw data from the Marine Science SharePoint.
+created by running the functions `mpaviewer::copy_data()`,
+`mpaviewer::generate_data()` and `mpaviewer::generate_plots()`, which
+pull the raw data from the Marine Science SharePoint.
 
 ### Update source data and create dashboard data
 
@@ -67,3 +64,25 @@ updates the tag number (e.g. `1.0.0`) in Rancher, which will trigger a
 hot reload of the image.
 
 The commands to deploy a new version are in `dev/03_deploy.R`.
+
+## Changelog
+
+### v0.1.8
+
+Not yet released
+
+### v0.1.7
+
+12/11/2026 - Updated Dockerfile to include `plotrix` R package, as the
+application was stuck in a restart loop on DBCA’s infrastructure.
+
+### v0.1.6
+
+5/11/2026 - Recreated the Dockerfile with updated package dependencies
+to resolve a critical security vulnerability with the `brotli` Ubuntu
+package. Refreshed outdated code in the Github Actions, and removed cron
+job associated scripts and actions.
+
+### v0.1.5 & previous versions
+
+Versions were implemented before recording of changes and updated
