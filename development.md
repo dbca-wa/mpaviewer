@@ -76,6 +76,66 @@ which R
 R --version
 ```
 
+### Select the binary package repository
+
+Linux package binaries must match the operating system they will run on. Set the
+`RENV_CONFIG_REPOS_OVERRIDE` environment variable **before starting R** so that
+`renv::restore()` downloads binaries built for the same Linux distribution and
+native libraries as the installed system.
+
+For Debian Trixie:
+
+```sh
+export RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/trixie/latest"
+R
+```
+
+For Ubuntu Resolute:
+
+```sh
+export RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/resolute/latest"
+R
+```
+
+For another Ubuntu release, select its codename automatically:
+
+```sh
+. /etc/os-release
+export RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/${VERSION_CODENAME}/latest"
+R
+```
+
+You can confirm the active override from R:
+
+```r
+Sys.getenv("RENV_CONFIG_REPOS_OVERRIDE")
+```
+
+The result must be set before `renv::restore()` runs. A binary from another
+distribution can require unavailable or incompatible system libraries. For
+example, an Ubuntu Resolute binary may expect `libgdal.so.38`, whereas Debian
+Trixie may provide `libgdal.so.36`. Do not work around that mismatch with a
+symlink; use the matching binary repository or build the package from source.
+
+For R-specific configuration, prefer persisting the setting in `~/.Renviron`.
+For Debian Trixie, add:
+
+```text
+RENV_CONFIG_REPOS_OVERRIDE=https://p3m.dev/cran/__linux__/trixie/latest
+```
+
+For Ubuntu, use the matching codename instead:
+
+```text
+RENV_CONFIG_REPOS_OVERRIDE=https://p3m.dev/cran/__linux__/resolute/latest
+```
+
+Restart R after changing `~/.Renviron`; R reads this file at startup. This keeps
+the repository selection scoped to R instead of affecting other applications.
+If the setting must also be available to non-R commands in a terminal, add the
+appropriate `export RENV_CONFIG_REPOS_OVERRIDE="..."` line to `~/.bashrc` and run
+`source ~/.bashrc`.
+
 Do not install the project's R packages into the system library; the later
 `renv::restore()` step installs them into this repository's isolated project
 library.
