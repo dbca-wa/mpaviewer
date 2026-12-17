@@ -153,6 +153,30 @@ Shiny prints the local URL in the console, normally
 replacing or regenerating `mpa_data.Rdata`; the data is cached for the life of
 the R process.
 
+## Start the local development server
+
+Use this flow when actively developing code and you want to run the app in
+development mode (`golem.app.prod = FALSE`).
+
+From the repository root:
+
+```sh
+R
+```
+
+In the R console:
+
+```r
+renv::restore()
+source("dev/run_dev.R")
+```
+
+`dev/run_dev.R` detaches attached packages, reloads the package with
+`golem::document_and_reload()`, and starts the app with `run_app()`.
+
+After code changes, stop the app (`Ctrl+C`) and run `source("dev/run_dev.R")`
+again to rebuild documentation/reload and restart the local development server.
+
 ## Run with Docker
 
 Docker is the intended fully isolated option: it supplies R 4.6.2, the locked
